@@ -1,0 +1,99 @@
+<html>
+    <head>
+        <title>Shopping Cart</title>
+    <style>
+        .item, .cart-row{
+            padding:10px;
+            margin:10px 0;
+            background: #bd4747;
+            display: flex;
+            justify-content: space-between;
+        }
+        button{
+            padding: 4px 10px;
+        }
+    </style>
+     </head>
+     <body style=" background-color: aquamarine; font-style: italic; font-weight: 600; text-overflow: unset;">
+        <h1>Meesho Products</h1>
+        <div class="Items">
+            <span>Cotton Kurti</span> <span>400</span>
+            <button onclick="add('Cotton kurti',400)">Add</button>
+        </div>
+        <div class="Items">
+            <span>Jeans</span> <span>600</span>
+            <button onclick="add('Jeans',600)">Add</button>
+        </div>
+        <div class="Items">
+            <span>Earrings</span> <span>170</span>
+            <button onclick="add('Earrings',170)">Add</button>
+        </div>
+        <div class="Items">
+            <span>Bangles</span> <span>100</span>
+            <button onclick="add('Bangles',100)">Add</button>
+        </div>
+        <div class="Items">
+            <span>Leggings</span> <span>400</span>
+            <button onclick="add('Leggings',400)">Add</button>
+        </div>
+        <div class="Items">
+            <span>Shirts</span> <span>350</span>
+            <button onclick="add('Shirts',350)">Add</button>
+        </div>
+        <div class="Items">
+            <span>Pooja Items set</span> <span>2000</span>
+            <button onclick="add('Pooja Items set',2000)">Add</button>
+        </div>
+        <div class="Items">
+            <span>Shoes</span> <span>600</span>
+            <button onclick="add('Shoes',600)">Add</button>
+        </div>
+        <h1>Your Cart</h1>
+        <div class="cart"></div>
+        <h2>Total: <span class="total">0</span></h2>
+        <script>
+            alert("Welcome to Meesho Shopping Cart!....");
+            let cart = {};
+            function add(name,price){
+                if(cart[name]){
+                    cart[name].quantity++;
+                }else{
+                    cart[name] = {price:price,quantity:1};
+                }
+                showCart();
+            }
+            function showCart(){
+                let cartDiv = document.getElementsByClassName("cart")[0];
+                cartDiv.innerHTML = "";
+                let total = 0;
+                for(let item in cart){
+                    let quantity = cart[item].quantity;
+                    let price = cart[item].price;
+                    let sub = quantity * price;
+                    total += sub;
+                    cartDiv.innerHTML += "<div class='cart-row'>" + "<span>"+item+"("+price+")</span>" + 
+                        "<button onclick='minus(\""+item+"\")'>-</button>" + "<span>"+quantity+"</span>" +
+                        "<button onclick='plus(\""+item+"\")'>+</button>" + "<span>"+sub+"</span>" +
+                        "<button onclick='removeItem(\""+item+"\")'>X</button>" ;
+                }
+                document.getElementsByClassName("total")[0].innerHTML = total;
+            }
+            function plus(item){
+                cart[item].quantity++;
+                showCart();
+            }
+            function minus(item){
+                if(cart[item].quantity > 1){
+                    cart[item].quantity--;
+                }else{
+                    delete cart[item];
+                }
+                showCart();
+            }
+            function removeItem(item){
+                delete cart[item];
+                showCart();
+            }
+        </script>
+     </body>
+</html>
